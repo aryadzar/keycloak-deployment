@@ -1,0 +1,25 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:latest
+    container_name: keycloak
+    env_file:
+      - ./env/keycloak.env
+    ports:
+      - 8080:8080
+      - 9000:9000
+    depends_on:
+      - postgres
+    restart: unless-stopped
+    command: start
+
+  postgres:
+    image: postgres:16
+    container_name: postgres
+    env_file:
+      - ./env/postgres.env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
